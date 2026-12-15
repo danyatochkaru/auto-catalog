@@ -9,10 +9,21 @@ const inter = Inter({
   variable: "--font-sans",
 });
 
+const title = "Laurent Motors — автомобили с пробегом и новые";
+const description = "Каталог автомобилей: фильтры по марке, типу кузова, цене и году. Демонстрационные данные.";
+
 export const metadata: Metadata = {
-  title: "Laurent Motors — автомобили с пробегом и новые",
-  description:
-    "Каталог автомобилей: фильтры по марке, типу кузова, цене и году. Демонстрационные данные.",
+  metadataBase: new URL("https://laurent-motors.danyatochka.ru"),
+  title,
+  description,
+  openGraph: {
+    title,
+    description,
+    siteName: "Laurent Motors",
+    locale: "ru_RU",
+    type: "website",
+  },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
