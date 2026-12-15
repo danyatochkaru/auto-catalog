@@ -28,10 +28,9 @@ type TestDriveDatePickerProps = {
 
 export function TestDriveDatePicker({ id, value, error, className, onSelect }: TestDriveDatePickerProps) {
   const [activeDate, setActiveDate] = useState<Date | null>(null);
+  const [today, setToday] = useState<Date | null>(null);
   const activeDay = useRef<HTMLButtonElement>(null);
   const moveFocus = useRef(false);
-  const now = new Date();
-  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
 
   useLayoutEffect(() => {
     if (moveFocus.current) {
@@ -41,18 +40,21 @@ export function TestDriveDatePicker({ id, value, error, className, onSelect }: T
   }, [activeDate]);
 
   const month = activeDate && new Date(activeDate.getFullYear(), activeDate.getMonth(), 1);
-  const canGoBack = month && new Date(month.getFullYear(), month.getMonth(), 0) >= today;
+  const canGoBack = month && today
+    ? new Date(month.getFullYear(), month.getMonth(), 0) >= today
+    : false;
   const firstDay = month ? (month.getDay() + 6) % 7 : 0;
   const daysInMonth = month ? new Date(month.getFullYear(), month.getMonth() + 1, 0).getDate() : 0;
   const weeks = Math.ceil((firstDay + daysInMonth) / 7);
 
   function changeMonth(offset: number) {
-    if (!activeDate) return;
+    if (!activeDate || !today) return;
     const next = moveMonth(activeDate, offset);
     setActiveDate(next < today ? today : next);
   }
 
   function handleDayKeyDown(event: KeyboardEvent<HTMLButtonElement>, day: Date) {
+    if (!today) return;
     const weekday = (day.getDay() + 6) % 7;
     const offsets: Record<string, number> = {
       ArrowLeft: -1,
@@ -82,7 +84,12 @@ export function TestDriveDatePicker({ id, value, error, className, onSelect }: T
 
   return (
     <Dialog onOpenChange={(open) => {
-      if (open) setActiveDate(value && value >= today ? value : today);
+      if (open) {
+        const now = new Date();
+        const currentDate = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        setToday(currentDate);
+        setActiveDate(value && value >= currentDate ? value : currentDate);
+      }
     }}>
       <DialogTrigger
         id={id}
@@ -149,7 +156,7 @@ export function TestDriveDatePicker({ id, value, error, className, onSelect }: T
 
                       const day = new Date(month.getFullYear(), month.getMonth(), number);
                       const selected = day.getTime() === value?.getTime();
-                      const current = day.getTime() === today.getTime();
+                      const current = today !== null && day.getTime() === today.getTime();
                       const active = day.getTime() === activeDate?.getTime();
 
                       return (
@@ -158,7 +165,7 @@ export function TestDriveDatePicker({ id, value, error, className, onSelect }: T
                             ref={active ? activeDay : undefined}
                             type="button"
                             tabIndex={active ? 0 : -1}
-                            disabled={day < today}
+                            disabled={!today || day < today}
                             aria-label={dateLabel.format(day)}
                             aria-current={current ? "date" : undefined}
                             aria-pressed={selected}

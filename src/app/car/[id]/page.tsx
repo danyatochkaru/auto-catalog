@@ -1,10 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
 import { IconArrowLeft } from "@tabler/icons-react";
 import { cars } from "@/data/cars";
 import { TestDriveForm } from "@/components/TestDriveForm";
+
+export const ensureStatic = "navigation";
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -101,21 +102,17 @@ function CarContent({ car }: { car: typeof cars[number] }) {
   );
 }
 
-async function CarPageContent({ params }: { params: Promise<{ id: string }> }) {
+export function generateStaticParams() {
+  return cars.map((car) => ({ id: car.id }));
+}
+
+export default async function CarPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const car = cars.find((c) => c.id === id);
+  const car = cars.find((item) => item.id === id);
 
   if (!car) {
     notFound();
   }
 
   return <CarContent car={car} />;
-}
-
-export default function CarPage({ params }: { params: Promise<{ id: string }> }) {
-  return (
-    <Suspense fallback={<div className="p-10">Загрузка...</div>}>
-      <CarPageContent params={params} />
-    </Suspense>
-  );
 }
