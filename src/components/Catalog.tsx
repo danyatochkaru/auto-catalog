@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useMemo, useState } from "react";
 import {
   IconSearch,
+  IconSearchOff,
   IconLayoutGrid,
   IconChevronDown,
   IconListDetails,
@@ -55,6 +56,14 @@ const SORT_OPTIONS = [
   { value: "year-desc", label: "Сначала новее", Icon: IconSortDescending },
   { value: "year-asc", label: "Сначала старше", Icon: IconSortAscending },
 ];
+
+function carsWord(n: number): string {
+  const mod10 = n % 10;
+  const mod100 = n % 100;
+  if (mod10 === 1 && mod100 !== 11) return "автомобиль";
+  if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return "автомобиля";
+  return "автомобилей";
+}
 
 export function Catalog({ cars }: { cars: Car[] }) {
   const [query, setQuery] = useState("");
@@ -117,6 +126,16 @@ export function Catalog({ cars }: { cars: Car[] }) {
     }
     return result;
   }, [cars, query, brand, bodyType, minPrice, maxPrice, minYear, sort]);
+
+  const resetFilters = () => {
+    setQuery("");
+    setBrand("all");
+    setBodyType("all");
+    setMinPrice("");
+    setMaxPrice("");
+    setMinYear("");
+    setSort("default");
+  };
 
   return (
     <>
@@ -348,9 +367,24 @@ export function Catalog({ cars }: { cars: Car[] }) {
 
       <div className="bg-[#F5F5F7]">
         <div className="mx-auto max-w-[1400px] px-6 py-14 lg:px-10">
+          <p className="mb-8 text-base text-foreground">
+            <span className="font-semibold">Найдено: {filtered.length}</span>{" "}
+            <span className="text-muted-foreground">{carsWord(filtered.length)}</span>
+          </p>
           {filtered.length === 0 ? (
-            <div className="py-12 text-center text-muted-foreground">
-              По вашему запросу ничего не найдено
+            <div className="flex flex-col items-center py-16 text-center">
+              <IconSearchOff className="size-12 text-muted-foreground" strokeWidth={1.5} />
+              <h3 className="mt-5 text-xl font-semibold tracking-[-0.01em]">Ничего не нашлось</h3>
+              <p className="mt-2 max-w-md text-muted-foreground">
+                По заданным фильтрам автомобилей нет. Попробуйте изменить запрос или сбросить фильтры.
+              </p>
+              <button
+                type="button"
+                onClick={resetFilters}
+                className="mt-6 inline-flex min-h-11 items-center rounded-full bg-primary px-6 text-sm font-medium text-primary-foreground transition hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                Сбросить фильтры
+              </button>
             </div>
           ) : (
             <div className="grid grid-cols-1 gap-x-10 gap-y-14 md:grid-cols-2">
