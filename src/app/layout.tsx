@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
+
 import "./globals.css";
 import { cn } from "@/lib/utils";
 
@@ -26,7 +27,26 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         inter.variable
       )}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+
+        <div className="flex flex-1 flex-col">{children}</div>
+        <footer className="border-t border-black/10 bg-white text-muted-foreground">
+          <div className="mx-auto flex max-w-[1400px] flex-col gap-6 px-6 py-10 pb-24 md:flex-row md:items-end md:justify-between lg:px-10">
+            <div>
+              <div className="font-heading text-sm tracking-[0.18em] text-foreground">
+                LAURENT MOTORS
+              </div>
+              <p className="mt-1">Демонстрационные данные. Фото: Wikimedia Commons.</p>
+            </div>
+            <p className="text-sm text-muted-foreground">© 2026 Laurent Motors</p>
+          </div>
+          <div className="mx-auto max-w-[1400px] px-6 pb-6 lg:px-10">
+            <p className="text-xs text-muted-foreground">
+              Все логотипы принадлежат их правообладателям. Использование в демонстрационных целях.
+            </p>
+          </div>
+        </footer>
+      </body>
     </html>
   );
 }

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { IconCalendar, IconGauge } from "@tabler/icons-react";
 import type { Car } from "@/data/cars";
 import { Reveal } from "@/components/Reveal";
@@ -11,20 +12,24 @@ export function CarCard({ car }: { car: Car }) {
   return (
     <Reveal>
       <article className="group">
-        <div className="relative aspect-[16/10] overflow-hidden rounded-[18px] bg-muted">
-          <Image
-            src={car.image}
-            alt={`${car.brand} ${car.model}`}
-            fill
-            className="car-photo object-cover"
-            sizes="(min-width:768px) 50vw, 100vw"
-          />
-        </div>
+        <Link href={`/car/${car.id}`} className="block">
+          <div className="relative aspect-[16/10] overflow-hidden rounded-[18px] bg-muted">
+            <Image
+              src={car.image}
+              alt={`${car.brand} ${car.model}`}
+              fill
+              className="car-photo object-cover"
+              sizes="(min-width:768px) 50vw, 100vw"
+            />
+          </div>
+        </Link>
 
         <div className="mt-5 flex items-start justify-between gap-6">
           <div>
             <h3 className="text-[22px] font-semibold tracking-[-0.01em]">
-              {car.brand} {car.model}
+              <Link href={`/car/${car.id}`} className="hover:underline underline-offset-4">
+                {car.brand} {car.model}
+              </Link>
             </h3>
             <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted-foreground">
               <span className="flex items-center gap-1">

@@ -12,6 +12,7 @@ import {
   IconTrendingUp,
   IconSortDescending,
   IconSortAscending,
+  IconX,
 } from "@tabler/icons-react";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -136,6 +137,15 @@ export function Catalog({ cars }: { cars: Car[] }) {
     setMinYear("");
     setSort("default");
   };
+
+  const hasActiveFilters =
+    query.trim() !== "" ||
+    brand !== "all" ||
+    bodyType !== "all" ||
+    minPrice !== "" ||
+    maxPrice !== "" ||
+    minYear !== "" ||
+    sort !== "default";
 
   return (
     <>
@@ -361,6 +371,19 @@ export function Catalog({ cars }: { cars: Car[] }) {
                 </SelectContent>
               </Select>
             </div>
+
+            {hasActiveFilters && (
+              <div className="flex items-end">
+                <button
+                  type="button"
+                  onClick={resetFilters}
+                  className="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-primary underline underline-offset-4 transition hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  <IconX className="size-4" />
+                  Сбросить фильтры
+                </button>
+              </div>
+            )}
           </div>
         </div>
       </div>

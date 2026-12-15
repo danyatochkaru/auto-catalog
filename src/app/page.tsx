@@ -1,7 +1,6 @@
 import Image from "next/image";
 import { IconArrowDown } from "@tabler/icons-react";
 import { cars } from "@/data/cars";
-import { Header } from "@/components/Header";
 import { Catalog } from "@/components/Catalog";
 import { buttonVariants } from "@/components/ui/button";
 
@@ -12,8 +11,6 @@ export default function Home() {
 
   return (
     <div className="flex min-h-screen flex-col bg-background">
-      <Header />
-
       <div className="flex items-center justify-center gap-2.5 pt-6 text-foreground sm:pt-7">
         <Image src="/front-car-logo.svg" alt="" width={24} height={24} className="size-6" />
         <span className="text-base font-semibold tracking-[0.22em] sm:text-lg">LAURENT MOTORS</span>
@@ -80,23 +77,6 @@ export default function Home() {
       <section id="catalog">
         <Catalog cars={cars} />
       </section>
-
-      <footer className="border-t border-black/10 bg-white text-muted-foreground">
-        <div className="mx-auto flex max-w-[1400px] flex-col gap-6 px-6 py-10 pb-24 md:flex-row md:items-end md:justify-between lg:px-10">
-          <div>
-            <div className="font-heading text-sm tracking-[0.18em] text-foreground">
-              LAURENT MOTORS
-            </div>
-            <p className="mt-1">Демонстрационные данные. Фото: Wikimedia Commons.</p>
-          </div>
-          <p className="text-sm text-muted-foreground">© 2026 Laurent Motors</p>
-        </div>
-        <div className="mx-auto max-w-[1400px] px-6 pb-6 lg:px-10">
-          <p className="text-xs text-muted-foreground">
-            Все логотипы принадлежат их правообладателям. Использование в демонстрационных целях.
-          </p>
-        </div>
-      </footer>
     </div>
   );
 }
