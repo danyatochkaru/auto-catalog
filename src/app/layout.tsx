@@ -1,12 +1,7 @@
 import type { Metadata } from "next";
-import { Inter, Montserrat } from "next/font/google";
+import { Inter } from "next/font/google";
 import "./globals.css";
 import { cn } from "@/lib/utils";
-
-const montserratHeading = Montserrat({
-  subsets: ["latin", "cyrillic"],
-  variable: "--font-heading",
-});
 
 const inter = Inter({
   subsets: ["latin", "cyrillic"],
@@ -27,8 +22,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         "h-full",
         "antialiased",
         "font-sans",
-        inter.variable,
-        montserratHeading.variable
+        "motion-safe:scroll-smooth",
+        inter.variable
       )}
     >
       <body className="min-h-full flex flex-col">{children}</body>
