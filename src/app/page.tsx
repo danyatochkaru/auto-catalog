@@ -1,6 +1,6 @@
 import { cars } from "@/data/cars";
 import { Header } from "@/components/Header";
-import { CarCard } from "@/components/CarCard";
+import { Catalog } from "@/components/Catalog";
 import { buttonVariants } from "@/components/ui/button";
 
 export default function Home() {
@@ -24,11 +24,7 @@ export default function Home() {
       </section>
 
       <section id="catalog" className="mx-auto w-full max-w-7xl px-4 pb-20 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {cars.map((car) => (
-            <CarCard key={car.id} car={car} />
-          ))}
-        </div>
+        <Catalog cars={cars} />
       </section>
 
       <footer className="bg-[#14161A] py-8 text-center text-sm text-zinc-400">
@@ -36,7 +32,7 @@ export default function Home() {
           <div className="mb-2 font-heading font-semibold text-white">
             Laurent Motors
           </div>
-          <p>Демонстрационные данные. Фото: Unsplash.</p>
+          <p>Демонстрационные данные. Фото: Wikimedia Commons.</p>
           <p className="mt-1">© 2026 Laurent Motors</p>
         </div>
       </footer>

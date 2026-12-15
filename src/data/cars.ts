@@ -145,10 +145,10 @@ export const cars: Car[] = [
     image: "/cars/car-12.jpg",
   },
   {
-    id: "kia-rapid",
+    id: "kia-k5",
     brand: "Kia",
-    model: "Rapid",
-    year: 2018,
+    model: "K5",
+    year: 2022,
     price: 1600000,
     mileage: 75000,
     fuel: "Бензин",
