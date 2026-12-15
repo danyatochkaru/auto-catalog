@@ -22,7 +22,7 @@ export const cars: Car[] = [
     fuel: "Бензин",
     transmission: "Автомат",
     bodyType: "Купе",
-    image: "/cars/car-01.jpg",
+    image: "/cars/car-05.jpg",
   },
   {
     id: "mercedes-benz-e-class",
@@ -34,7 +34,7 @@ export const cars: Car[] = [
     fuel: "Бензин",
     transmission: "Автомат",
     bodyType: "Седан",
-    image: "/cars/car-02.jpg",
+    image: "/cars/car-01.jpg",
   },
   {
     id: "audi-q8",
@@ -46,7 +46,7 @@ export const cars: Car[] = [
     fuel: "Бензин",
     transmission: "Автомат",
     bodyType: "Кроссовер",
-    image: "/cars/car-03.jpg",
+    image: "/cars/car-04.jpg",
   },
   {
     id: "toyota-rav4",
@@ -58,7 +58,7 @@ export const cars: Car[] = [
     fuel: "Бензин",
     transmission: "Автомат",
     bodyType: "Кроссовер",
-    image: "/cars/car-04.jpg",
+    image: "/cars/car-07.jpg",
   },
   {
     id: "volkswagen-tiguan",
@@ -70,7 +70,7 @@ export const cars: Car[] = [
     fuel: "Бензин",
     transmission: "Робот",
     bodyType: "Кроссовер",
-    image: "/cars/car-05.jpg",
+    image: "/cars/car-08.jpg",
   },
   {
     id: "tesla-model-3",
@@ -94,7 +94,7 @@ export const cars: Car[] = [
     fuel: "Бензин",
     transmission: "Автомат",
     bodyType: "Кроссовер",
-    image: "/cars/car-07.jpg",
+    image: "/cars/car-10.jpg",
   },
   {
     id: "ford-mustang",
@@ -106,7 +106,7 @@ export const cars: Car[] = [
     fuel: "Бензин",
     transmission: "Механика",
     bodyType: "Купе",
-    image: "/cars/car-08.jpg",
+    image: "/cars/car-03.jpg",
   },
   {
     id: "volvo-xc90",
@@ -130,7 +130,7 @@ export const cars: Car[] = [
     fuel: "Бензин",
     transmission: "Автомат",
     bodyType: "Внедорожник",
-    image: "/cars/car-10.jpg",
+    image: "/cars/car-11.jpg",
   },
   {
     id: "hyundai-solaris",
@@ -142,7 +142,7 @@ export const cars: Car[] = [
     fuel: "Бензин",
     transmission: "Автомат",
     bodyType: "Седан",
-    image: "/cars/car-11.jpg",
+    image: "/cars/car-12.jpg",
   },
   {
     id: "kia-rapid",
@@ -154,7 +154,7 @@ export const cars: Car[] = [
     fuel: "Бензин",
     transmission: "Механика",
     bodyType: "Седан",
-    image: "/cars/car-12.jpg",
+    image: "/cars/car-13.jpg",
   },
   {
     id: "bmw-x5",
@@ -166,7 +166,7 @@ export const cars: Car[] = [
     fuel: "Дизель",
     transmission: "Автомат",
     bodyType: "Внедорожник",
-    image: "/cars/car-13.jpg",
+    image: "/cars/car-15.jpg",
   },
   {
     id: "mercedes-benz-glc",
@@ -190,6 +190,6 @@ export const cars: Car[] = [
     fuel: "Дизель",
     transmission: "Робот",
     bodyType: "Седан",
-    image: "/cars/car-15.jpg",
+    image: "/cars/car-02.jpg",
   },
 ];
