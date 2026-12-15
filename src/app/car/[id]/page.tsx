@@ -92,7 +92,7 @@ function CarContent({ car }: { car: typeof cars[number] }) {
         <div className="mx-auto max-w-2xl">
           <h2 className="text-3xl font-semibold tracking-[-0.02em]">Тест-драйв</h2>
           <p className="mt-3 text-muted-foreground">
-            Оставьте контакты — перезвоним и подтвердим время для {car.brand} {car.model}.
+            Выберите дату и заполните демоформу тест-драйва {car.brand} {car.model}.
           </p>
           <TestDriveForm carName={`${car.brand} ${car.model}`} />
         </div>

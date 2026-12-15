@@ -3,8 +3,10 @@
 import { useState } from "react";
 import type { FormEvent } from "react";
 import { IconCircleCheck } from "@tabler/icons-react";
+import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { TestDriveDatePicker } from "@/components/TestDriveDatePicker";
 import { cn } from "@/lib/utils";
 
 type FieldErrors = {
@@ -35,11 +37,6 @@ function formatPhone(value: string): string {
   return result;
 }
 
-function todayISO(): string {
-  const d = new Date();
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-}
-
 const fieldClass = (hasError?: string) =>
   cn(
     "min-h-12 rounded-full border-black/10 bg-white px-5 text-foreground placeholder:text-[#86868B] [color-scheme:light]",
@@ -49,13 +46,12 @@ const fieldClass = (hasError?: string) =>
 export function TestDriveForm({ carName }: { carName: string }) {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
-  const [date, setDate] = useState("");
+  const [date, setDate] = useState<Date | null>(null);
   const [errors, setErrors] = useState<FieldErrors>({});
   const [submitted, setSubmitted] = useState(false);
 
-  const today = todayISO();
   const formattedDate = date
-    ? new Date(`${date}T00:00:00`).toLocaleDateString("ru-RU", {
+    ? date.toLocaleDateString("ru-RU", {
         day: "numeric",
         month: "long",
         weekday: "long",
@@ -73,7 +69,7 @@ export function TestDriveForm({ carName }: { carName: string }) {
     }
     if (!date) {
       nextErrors.date = "Выберите дату тест-драйва";
-    } else if (date < today) {
+    } else if (date.getTime() < new Date().setHours(0, 0, 0, 0)) {
       nextErrors.date = "Дата не может быть в прошлом";
     }
     if (nextErrors.name || nextErrors.phone || nextErrors.date) {
@@ -87,7 +83,7 @@ export function TestDriveForm({ carName }: { carName: string }) {
   function handleReset() {
     setSubmitted(false);
     setPhone("");
-    setDate("");
+    setDate(null);
     setErrors({});
   }
 
@@ -96,18 +92,17 @@ export function TestDriveForm({ carName }: { carName: string }) {
       <div className="mt-10 flex flex-col items-center rounded-[24px] border border-black/10 bg-white px-6 py-12 text-center">
         <IconCircleCheck className="size-12 text-primary" strokeWidth={1.5} />
         <h3 className="mt-5 text-2xl font-semibold tracking-[-0.01em]">
-          Спасибо{name.trim() ? `, ${name.trim()}` : ""}! Мы перезвоним
+          Спасибо{name.trim() ? `, ${name.trim()}` : ""}!
         </h3>
         <p className="mt-3 max-w-md text-muted-foreground">
-          Подтвердим тест-драйв {carName} на {formattedDate} по телефону{" "}
-          <span className="whitespace-nowrap">{phone}</span>.
+          Вы выбрали {formattedDate} для тест-драйва {carName}. Данные демоформы остались в браузере.
         </p>
         <button
           type="button"
           onClick={handleReset}
           className="mt-8 inline-flex min-h-11 items-center rounded-full border border-black/15 px-6 text-sm font-medium transition hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
-          Отправить ещё одну заявку
+          Заполнить форму снова
         </button>
       </div>
     );
@@ -161,21 +156,19 @@ export function TestDriveForm({ carName }: { carName: string }) {
       </div>
 
       <div className="sm:col-span-2">
-        <Label htmlFor="td-date">Дата тест-драйва</Label>
-        <Input
+        <Label id="td-date-label" htmlFor="td-date" className="w-fit">Дата тест-драйва</Label>
+        <TestDriveDatePicker
           id="td-date"
-          type="date"
-          min={today}
           value={date}
-          onChange={(event) => {
-            setDate(event.target.value);
+          error={errors.date}
+          onSelect={(selectedDate) => {
+            setDate(selectedDate);
             if (errors.date) setErrors((prev) => ({ ...prev, date: undefined }));
           }}
-          aria-invalid={!!errors.date}
-          className={cn(fieldClass(errors.date), "mt-2 max-w-sm")}
+          className={fieldClass(errors.date)}
         />
         {errors.date ? (
-          <p role="alert" className="mt-2 text-sm text-red-700">
+          <p id="td-date-error" role="alert" className="mt-2 text-sm text-red-700">
             {errors.date}
           </p>
         ) : null}
@@ -188,9 +181,19 @@ export function TestDriveForm({ carName }: { carName: string }) {
         >
           Записаться на тест-драйв
         </button>
-        <p className="mt-4 text-xs text-muted-foreground">
-          Нажимая кнопку, вы соглашаетесь с политикой обработки персональных данных.
-        </p>
+        <div className="mt-4 text-xs">
+          <Dialog>
+            <DialogTrigger type="button" className="text-left text-primary underline underline-offset-4 focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
+              Политика обработки персональных данных
+            </DialogTrigger>
+            <DialogContent className="gap-3 rounded-[24px]">
+              <DialogTitle className="pr-8 text-lg font-semibold">Политика обработки персональных данных</DialogTitle>
+              <DialogDescription className="leading-relaxed text-muted-foreground">
+                Это демонстрационный проект. Данные из формы тест-драйва остаются в браузере и никуда не отправляются.
+              </DialogDescription>
+            </DialogContent>
+          </Dialog>
+        </div>
       </div>
     </form>
   );
