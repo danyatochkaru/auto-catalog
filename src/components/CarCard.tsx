@@ -24,7 +24,7 @@ export function CarCard({ car }: { car: Car }) {
           </div>
         </Link>
 
-        <div className="mt-5 flex items-start justify-between gap-6">
+        <div className="mt-5 flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-6">
           <div>
             <h3 className="text-[22px] font-semibold tracking-[-0.01em]">
               <Link href={`/car/${car.id}`} className="hover:underline underline-offset-4">
@@ -46,7 +46,7 @@ export function CarCard({ car }: { car: Car }) {
             </div>
           </div>
 
-          <div className="shrink-0 text-right font-sans text-2xl font-semibold tabular-nums tracking-[-0.01em]">
+          <div className="shrink-0 font-sans text-2xl font-semibold whitespace-nowrap tabular-nums tracking-[-0.01em] sm:text-right">
             {priceFormatted} ₽
           </div>
         </div>

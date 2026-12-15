@@ -6,6 +6,20 @@ import { IconArrowLeft } from "@tabler/icons-react";
 import { cars } from "@/data/cars";
 import { TestDriveForm } from "@/components/TestDriveForm";
 
+export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  const car = cars.find((c) => c.id === id);
+
+  if (!car) {
+    return { title: "Автомобиль не найден — Laurent Motors" };
+  }
+
+  return {
+    title: `${car.brand} ${car.model} — Laurent Motors`,
+    description: `${car.brand} ${car.model} ${car.year} за ${new Intl.NumberFormat("ru-RU").format(car.price)} ₽. Записаться на тест-драйв в Laurent Motors.`,
+  };
+}
+
 function CarContent({ car }: { car: typeof cars[number] }) {
   const priceFormatted = new Intl.NumberFormat("ru-RU").format(car.price);
   const mileageFormatted =

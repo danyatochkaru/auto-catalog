@@ -31,7 +31,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
 
         <div className="flex flex-1 flex-col">{children}</div>
         <footer className="border-t border-black/10 bg-white text-muted-foreground">
-          <div className="mx-auto flex max-w-[1400px] flex-col gap-6 px-6 py-10 pb-24 md:flex-row md:items-end md:justify-between lg:px-10">
+          <div className="mx-auto flex max-w-[1400px] flex-col gap-6 px-6 py-10 pb-10 md:flex-row md:items-end md:justify-between lg:px-10">
             <div>
               <div className="font-heading text-sm tracking-[0.18em] text-foreground">
                 LAURENT MOTORS

@@ -12,14 +12,14 @@ export default function Home() {
   return (
     <div className="flex min-h-screen flex-col bg-background">
       <div className="flex items-center justify-center gap-2.5 pt-6 text-foreground sm:pt-7">
-        <Image src="/front-car-logo.svg" alt="" width={24} height={24} className="size-6" />
+        <Image src="/front-car-logo.svg" alt="" width={24} height={17} className="h-auto w-6 shrink-0" />
         <span className="text-base font-semibold tracking-[0.22em] sm:text-lg">LAURENT MOTORS</span>
       </div>
 
       <section id="top" className="mx-auto w-full max-w-[1400px] px-6 pb-12 pt-8 lg:px-10 lg:pb-16 lg:pt-10">
         <div className="grid items-stretch gap-10 lg:grid-cols-12">
           <div className="flex flex-col justify-center lg:col-span-5">
-            <h1 className="font-heading text-5xl font-semibold leading-[1.08] tracking-[-0.022em] text-balance md:text-6xl">
+            <h1 className="font-heading text-4xl font-semibold leading-[1.08] tracking-[-0.022em] text-balance min-[375px]:text-5xl md:text-6xl">
               Автомобили<br />в наличии
             </h1>
             <p className="mt-6 max-w-md text-lg text-muted-foreground">
@@ -34,7 +34,7 @@ export default function Home() {
               <IconArrowDown className="size-5" />
             </a>
 
-            <div className="mt-10 flex items-stretch gap-4">
+            <div className="mt-10 flex flex-wrap items-stretch gap-4">
               <div>
                 <div className="font-sans text-2xl font-semibold tracking-[-0.01em]">
                   {cars.length}
@@ -74,9 +74,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="catalog">
-        <Catalog cars={cars} />
-      </section>
+      <Catalog cars={cars} />
     </div>
   );
 }
