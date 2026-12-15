@@ -1,51 +1,48 @@
 import Image from "next/image";
-import { IconCalendar, IconGauge, IconGasStation } from "@tabler/icons-react";
-import { Badge } from "@/components/ui/badge";
-import { Card } from "@/components/ui/card";
+import { IconCalendar, IconGauge } from "@tabler/icons-react";
 import type { Car } from "@/data/cars";
 
 export function CarCard({ car }: { car: Car }) {
   const priceFormatted = new Intl.NumberFormat("ru-RU").format(car.price);
+  const mileageFormatted =
+    car.mileage === 0 ? "Новый" : `${new Intl.NumberFormat("ru-RU").format(car.mileage)} км`;
 
   return (
-    <article>
-      <Card className="overflow-hidden">
-        <div className="relative aspect-[4/3] w-full overflow-hidden">
-          <Image
-            src={car.image}
-            alt={`${car.brand} ${car.model}`}
-            fill
-            className="object-cover"
-            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-          />
-        </div>
-        <div className="p-4">
-          <h3 className="mb-2 font-heading text-lg font-semibold">
+    <article className="group">
+      <div className="relative aspect-[16/10] overflow-hidden rounded-none bg-muted">
+        <Image
+          src={car.image}
+          alt={`${car.brand} ${car.model}`}
+          fill
+          className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+          sizes="(min-width:768px) 50vw, 100vw"
+        />
+      </div>
+
+      <div className="mt-5 flex items-start justify-between gap-6">
+        <div>
+          <h3 className="font-heading text-2xl font-medium tracking-tight">
             {car.brand} {car.model}
           </h3>
-          <div className="mb-3 flex items-center gap-4 text-sm text-muted-foreground">
-            <div className="flex items-center gap-1">
+          <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted-foreground">
+            <span className="flex items-center gap-1">
               <IconCalendar className="size-4" />
-              <span>{car.year}</span>
-            </div>
-            <div className="flex items-center gap-1">
+              {car.year}
+            </span>
+            <span className="flex items-center gap-1">
               <IconGauge className="size-4" />
-              <span>{car.mileage === 0 ? "Новый" : `${new Intl.NumberFormat("ru-RU").format(car.mileage)} км`}</span>
-            </div>
-          </div>
-          <div className="mb-3 text-2xl font-bold">
-            {priceFormatted} ₽
-          </div>
-          <div className="flex flex-wrap gap-2">
-            <Badge variant="secondary">{car.bodyType}</Badge>
-            <Badge variant="secondary">
-              <IconGasStation className="mr-1 size-3" />
-              {car.fuel}
-            </Badge>
-            <Badge variant="secondary">{car.transmission}</Badge>
+              {mileageFormatted}
+            </span>
+            <span>{car.bodyType}</span>
+            <span>{car.fuel}</span>
+            <span>{car.transmission}</span>
           </div>
         </div>
-      </Card>
+
+        <div className="shrink-0 text-right font-heading text-2xl font-semibold tabular-nums">
+          {priceFormatted} ₽
+        </div>
+      </div>
     </article>
   );
 }
